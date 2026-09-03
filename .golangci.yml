@@ -10,12 +10,13 @@ linters:
     # Favor inline errors
     - noinlineerr
     # Deprecated
-    - wsl
+    - exhaustruct
     - gomodguard
+    - wsl
     # Occasional dynamic errors are fine
     - err113
     # Too noisy
-    - exhaustruct
+    - exhaustruct_v5
     # Formatting is often more readable
     - perfsprint
     # Mixing pointer and non-pointer receivers is fine
@@ -173,7 +174,8 @@ formatters:
           replacement: "a[b:]"
 
     gofumpt:
-      extra-rules: true
+      extra:
+        group-params: true
 
     golines:
       max-len: 120

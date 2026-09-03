@@ -75,8 +75,8 @@ func Defaults(shell, file string) Variables {
 	if usr, err := user.Current(); err == nil {
 		if variables["USER"] == "" {
 			name := usr.Username
-			if i := strings.LastIndex(name, `\`); i >= 0 {
-				name = name[i+1:]
+			if _, username, ok := strings.CutLast(name, `\`); ok {
+				name = username
 			}
 
 			variables["USER"] = name
